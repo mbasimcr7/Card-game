@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Intimate Cards
+
+A thoughtful conversation game for two players. Draw cards, answer prompts, and connect deeper.
+
+## Design Philosophy
+
+> "Opinionated minimalism with one delightful detail"
+
+This project explores how a minimal interface can create intimacy between two remote players. I optimized for:
+
+- **Mobile-first interaction** — feels native on phones during video calls
+- **Date-synced shuffle** — both players see same card order without a backend
+- **Premium card flip** — the ONE interaction that received extra polish (spring physics, dynamic shadows)
+- **Restraint** — facilitates conversation, doesn't try to replace it
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS v3
+- **State:** React useState + LocalStorage
+- **Animations:** Pure CSS (no external libraries)
+- **Deployment:** Vercel
+
+## Key Features
+
+- 🎴 24 conversation-starting cards
+- ✨ Premium 3D card flip animation with spring physics
+- 💾 Auto-save progress (survives browser refresh)
+- 📱 Mobile-optimized touch targets
+- 🔄 Date-based sync for remote play
+
+## How Remote Sync Works
+
+No backend required. Both players get the same shuffled deck if they start on the same day:
+
+```javascript
+const seed = new Date().toDateString(); // "Mon Jan 20 2026"
+shuffleWithSeed(DECK, seed); // Same seed → same order
+```
+
+Players coordinate turns verbally (video call, phone, etc).
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx vercel --prod
+```
 
-## Learn More
+## What I'd Improve With More Time
 
-To learn more about Next.js, take a look at the following resources:
+- WebRTC for real-time sync
+- Custom card deck creator
+- Accessibility refinements (screen reader support)
+- Keyboard shortcuts (Space to draw, Enter for next)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
