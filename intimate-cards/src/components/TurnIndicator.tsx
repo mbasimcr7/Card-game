@@ -5,13 +5,17 @@ interface TurnIndicatorProps {
 
 export default function TurnIndicator({ currentPlayerName, isCardRevealed }: TurnIndicatorProps) {
     return (
-        <div className="text-center">
-            <p className="text-felt-text text-sm uppercase tracking-wider mb-1">
+        <div className="text-center animate-fade-in">
+            <p className="text-felt-text text-sm uppercase tracking-widest mb-1 font-medium">
                 {isCardRevealed ? 'Card revealed' : 'Current turn'}
             </p>
-            <p className="text-white text-xl font-medium">
-                {currentPlayerName}
-                {!isCardRevealed && <span className="text-gold ml-2">draws</span>}
+            <p className="text-2xl font-medium">
+                <span className={!isCardRevealed ? 'player-glow' : 'text-white'}>
+                    {currentPlayerName}
+                </span>
+                {!isCardRevealed && (
+                    <span className="text-felt-text ml-2 text-lg">draws</span>
+                )}
             </p>
         </div>
     );

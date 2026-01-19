@@ -38,14 +38,15 @@ export default function GameScreen({
     const showNextButton = isCardRevealed && !isDrawing;
 
     return (
-        <div className="flex flex-col min-h-screen px-4 py-6 md:py-8">
+        <div className="flex flex-col min-h-screen px-4 py-6 md:py-8 screen-enter">
             {/* Header */}
             <header className="flex items-center justify-between mb-6 md:mb-8">
                 <button
                     onClick={onNewGame}
-                    className="text-felt-text hover:text-white text-sm transition-colors"
+                    className="text-felt-text hover:text-white text-sm transition-colors duration-200
+                     btn-press px-3 py-1.5 rounded-lg hover:bg-felt-dark/50"
                 >
-                    New Game
+                    ← New Game
                 </button>
                 <ProgressIndicator current={cardsDrawn} total={totalCards} />
             </header>
@@ -62,44 +63,43 @@ export default function GameScreen({
                 <div className="relative flex items-center justify-center min-h-[480px] md:min-h-[520px]">
                     {/* Deck */}
                     <div
-                        className={`transition-all duration-500 ${showDeck ? 'opacity-100 scale-100' : 'opacity-0 scale-95 absolute'}`}
+                        className={`transition-all duration-500 ease-out
+                       ${showDeck ? 'opacity-100 scale-100' : 'opacity-0 scale-90 absolute pointer-events-none'}`}
                     >
-                        {showDeck && (
-                            <Deck
-                                cardsRemaining={cardsRemaining}
-                                totalCards={totalCards}
-                                onDraw={onDraw}
-                                disabled={isDrawing || isCardRevealed}
-                            />
-                        )}
+                        <Deck
+                            cardsRemaining={cardsRemaining}
+                            totalCards={totalCards}
+                            onDraw={onDraw}
+                            disabled={isDrawing || isCardRevealed}
+                            isPlayerTurn={showDeck}
+                        />
                     </div>
 
                     {/* Card Display */}
                     <div
-                        className={`transition-all duration-500 ${showCard ? 'opacity-100 scale-100' : 'opacity-0 scale-95 absolute'}`}
+                        className={`transition-all duration-500 ease-out
+                       ${showCard ? 'opacity-100 scale-100' : 'opacity-0 scale-90 absolute pointer-events-none'}`}
                     >
-                        {showCard && (
-                            <Card
-                                card={currentCard}
-                                isFlipped={isCardRevealed}
-                                isDrawing={isDrawing}
-                                otherPlayerName={otherPlayerName}
-                            />
-                        )}
+                        <Card
+                            card={currentCard}
+                            isFlipped={isCardRevealed}
+                            isDrawing={isDrawing}
+                            otherPlayerName={otherPlayerName}
+                        />
                     </div>
                 </div>
 
                 {/* Next Card Button */}
-                <div className="h-16">
+                <div className="h-16 flex items-center">
                     {showNextButton && (
                         <button
                             onClick={onNext}
-                            className="px-8 py-3 bg-gold text-felt-dark font-semibold rounded-lg
-                         hover:bg-gold-light transition-all duration-200
+                            className="px-10 py-3.5 bg-gold text-felt-dark font-bold rounded-xl
+                         text-lg btn-primary animate-fade-in
                          focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 
-                         focus:ring-offset-felt animate-fade-in"
+                         focus:ring-offset-felt"
                         >
-                            Next Card
+                            Next Card →
                         </button>
                     )}
                 </div>
@@ -107,8 +107,8 @@ export default function GameScreen({
 
             {/* Footer hint */}
             <footer className="text-center py-4">
-                <p className="text-felt-text/50 text-xs">
-                    Discuss your answers out loud
+                <p className="text-felt-text/40 text-xs tracking-wide">
+                    Answer out loud together
                 </p>
             </footer>
         </div>
