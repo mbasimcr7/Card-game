@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* Custom Color Palette */
+:root {
+  --felt: #0D4A3E;
+  --felt-dark: #0a3a30;
+  --felt-border: #1a5f4f;
+  --felt-text: #8BA89F;
+  --gold: #D4AF37;
+  --gold-light: #E5C75F;
+}
+
+/* Tailwind Theme Extension */
+@theme inline {
+  --color-felt: var(--felt);
+  --color-felt-dark: var(--felt-dark);
+  --color-felt-border: var(--felt-border);
+  --color-felt-text: var(--felt-text);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+}
+
+/* Base Styles */
+body {
+  background: var(--felt);
+  color: white;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Serif Font for Cards */
+.font-serif {
+  font-family: 'Crimson Text', Georgia, serif;
+}
+
+/* Card 3D Flip Animation */
+.card-perspective {
+  perspective: 1200px;
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.card-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-drawing {
+  animation: cardDraw 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardDraw {
+  0% {
+    transform: translateX(-100px) rotateY(0deg) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    transform: translateX(0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotateY(180deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(0deg);
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* Card Shadows */
+.shadow-card {
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -2px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.shadow-card-front {
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.4),
+    0 12px 24px -8px rgba(0, 0, 0, 0.3);
+}
+
+/* Glow Effect */
+.shadow-glow {
+  box-shadow: 
+    0 0 20px rgba(212, 175, 55, 0.3),
+    0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Focus Visible */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--felt-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--felt-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--felt-text);
+}
+
+/* Loading state */
+.loading-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
